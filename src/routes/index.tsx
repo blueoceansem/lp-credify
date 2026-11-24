@@ -1,23 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Hero } from "@/components/lp/Hero";
+import { Pain } from "@/components/lp/Pain";
+import { Solution } from "@/components/lp/Solution";
+import { Audience } from "@/components/lp/Audience";
+import { Proof } from "@/components/lp/Proof";
+import { Contact } from "@/components/lp/Contact";
+import { useRevealAll } from "@/components/lp/hooks";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Credify — Sua política de crédito, aplicada em milisegundos" },
+      { name: "description", content: "Integre uma vez, consulte mais de 500 fontes e receba a decisão de crédito pronta: aprovar, revisar ou recusar." },
+      { property: "og:title", content: "Credify — Decisão de crédito para empresas" },
+      { property: "og:description", content: "Integre uma vez, consulte mais de 500 fontes e receba a decisão de crédito pronta." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  useRevealAll();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="overflow-x-clip">
+      <Hero />
+      <Pain />
+      <Solution />
+      <Audience />
+      <Proof />
+      <Contact />
+    </main>
   );
 }
