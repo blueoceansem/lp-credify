@@ -183,3 +183,10 @@
 .flip-face { backface-visibility: hidden; position: absolute; inset: 0; }
 .flip-back { transform: rotateY(180deg); }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } * { animation: none !important; } }
+
+/* Mobile: problem and solution stacked, no flip */
+@media (max-width: 1023px) {
+  .flip .flip-inner, .flip.is-flipped .flip-inner, .flip:hover .flip-inner { transform: none; display: grid; gap: .75rem; }
+  .flip .flip-face { position: relative; inset: auto; backface-visibility: visible; }
+  .flip .flip-back { transform: none; }
+}

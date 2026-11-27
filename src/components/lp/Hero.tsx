@@ -66,7 +66,7 @@ function OrderCard() {
   );
 }
 
-const words = "Sua política de crédito. Aplicada em milisegundos.".split(" ");
+const words = "Sua política de crédito. Aplicada em milissegundos.".split(" ");
 
 export function Hero() {
   const [pos, setPos] = useState({ x: 50, y: 50 });
@@ -99,7 +99,7 @@ export function Hero() {
             ))}
           </h1>
           <p className="animate-word mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "900ms" }}>
-            Você integra uma vez, consulta mais de 500 fontes e recebe a decisão pronta: aprovar, revisar ou recusar, com triilha de auditoria completa.
+            Você integra uma vez, consulta mais de 500 fontes e recebe a decisão pronta: aprovar, revisar ou recusar, com trilha de auditoria completa.
           </p>
           <div className="animate-word mt-9 flex flex-wrap gap-4" style={{ animationDelay: "1050ms" }}>
             <CTA>Falar com um especialista</CTA>
@@ -108,7 +108,7 @@ export function Hero() {
           <div className="animate-word mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-foreground/80" style={{ animationDelay: "1200ms" }}>
             <span className="flex items-center gap-2"><Clock className="h-4 w-4 text-primary" />Datatech desde 2006</span>
             <span className="flex items-center gap-2"><Server className="h-4 w-4 text-primary" />+500 fontes integradas</span>
-            <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" />LGPD · ISO 27001</span>
+            <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" />LGPD</span>
           </div>
           <p className="mt-6 text-sm font-semibold text-muted-foreground">Retorno em até 1 dia útil. Atendemos empresas (PJ).</p>
         </div>

@@ -1,4 +1,4 @@
-import { Landmark, Database, Smartphone, Cpu, Building2, ShieldCheck, Award, FileCheck2, Lock, ScanFace } from "lucide-react";
+import { Landmark, Database, Smartphone, Cpu, Building2, ShieldCheck, Lock } from "lucide-react";
 import { CTA, Eyebrow } from "./Primitives";
 import { useCountUp, useInView } from "./hooks";
 
@@ -9,7 +9,7 @@ const stats = [
   { n: 750, s: "M", l: "processos judiciais" },
 ];
 const seals = [
-  { i: Lock, l: "LGPD" }, { i: Award, l: "ISO 27001" }, { i: Landmark, l: "BACEN · Circular 3.978" }, { i: FileCheck2, l: "BSA/AML" }, { i: ScanFace, l: "NIST FRVT" },
+  { i: Lock, l: "LGPD" },
 ];
 const rowA = [{ i: Landmark, l: "Bancos" }, { i: Database, l: "Bureaus" }, { i: Smartphone, l: "Fintechs" }, { i: Cpu, l: "Big techs" }, { i: Building2, l: "FIDCs" }, { i: ShieldCheck, l: "Seguradoras" }];
 const rowB = [...rowA].reverse();
@@ -39,15 +39,15 @@ export function Proof() {
   const { ref, inView } = useInView<HTMLDivElement>(0.3);
   const years = useCountUp(20, inView, 1800);
   return (
-    <section id="prova" className="relative bg-secondary py-28">
+    <section id="prova" className="relative bg-secondary py-20">
       <div className="mx-auto max-w-7xl px-6">
         <div className="reveal mx-auto max-w-3xl text-center">
           <Eyebrow>Quem confia</Eyebrow>
           <h2 className="mt-6 text-3xl leading-tight font-bold tracking-tight md:text-5xl">O bureau que te vende dado <span className="text-primary">também compra o nosso.</span></h2>
           <p className="mt-5 text-lg text-muted-foreground">Bancos, bureaus, fintechs e big techs decidem com a Credify, desde 2006.</p>
         </div>
-        <div className="reveal mt-14 space-y-4"><Strip items={rowA} /><Strip items={rowB} rev /></div>
-        <div ref={ref} className="mt-14 grid items-center gap-10 lg:grid-cols-[1fr_2fr]">
+        <div className="reveal mt-10 space-y-4"><Strip items={rowA} /><Strip items={rowB} rev /></div>
+        <div ref={ref} className="mt-10 grid items-center gap-10 lg:grid-cols-[1fr_2fr]">
           <div className="relative mx-auto grid h-64 w-64 place-items-center">
             <div className="animate-spin-slow absolute inset-0 rounded-full border-2 border-dashed border-primary/30" />
             <div className="absolute inset-6 rounded-full bg-navy shadow-card" />
@@ -66,7 +66,7 @@ export function Proof() {
             </span>
           ))}
         </div>
-        <div className="reveal mt-14 flex justify-center"><CTA>Quero decidir com dado de quem o mercado usa</CTA></div>
+        <div className="reveal mt-10 flex justify-center"><CTA>Quero decidir com dado de quem o mercado usa</CTA></div>
       </div>
     </section>
   );

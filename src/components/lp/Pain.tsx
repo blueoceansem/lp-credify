@@ -25,7 +25,7 @@ const panel = [
 
 function PainCard({ p, i, flipped }: { p: (typeof pains)[number]; i: number; flipped: boolean }) {
   return (
-    <div className={`flip reveal h-56 ${flipped ? "is-flipped" : ""}`} style={{ transitionDelay: `${i * 100}ms` }}>
+    <div className={`flip reveal lg:h-56 ${flipped ? "is-flipped" : ""}`} style={{ transitionDelay: `${i * 100}ms` }}>
       <div className="flip-inner h-full">
         <div className="flip-face flex flex-col rounded-2xl border border-border bg-card p-6 shadow-soft">
           <span className="grid h-12 w-12 place-items-center rounded-xl bg-destructive/10 text-destructive"><p.icon className="h-6 w-6" /></span>
@@ -53,7 +53,7 @@ export function Pain() {
     return () => { ts.forEach(clearTimeout); clearTimeout(back); };
   }, [cards.inView]);
   return (
-    <section id="dor" className="relative bg-background py-28">
+    <section id="dor" className="relative bg-background pt-16 pb-20">
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <div className="reveal">
@@ -83,10 +83,10 @@ export function Pain() {
             </div>
           </div>
         </div>
-        <div ref={cards.ref} className="mt-20 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div ref={cards.ref} className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {pains.map((p, i) => <PainCard key={p.t} p={p} i={i} flipped={auto === i} />)}
         </div>
-        <div className="reveal mt-14 flex justify-center"><CTA>Quero parar de decidir no achismo</CTA></div>
+        <div className="reveal mt-10 flex justify-center"><CTA>Quero parar de decidir no achismo</CTA></div>
       </div>
     </section>
   );
