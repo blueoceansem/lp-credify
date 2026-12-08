@@ -42,6 +42,8 @@ export function isFreeEmail(v: string) {
   return !!dom && FREE_DOMAINS.includes(dom);
 }
 
+export const LEAD_SEGMENTS = ["Crédito estruturado", "Distribuição / atacado", "Fintech / IP", "Outro"];
+
 export const TRACKING_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"] as const;
 
 /** Reads tracking params from the URL (persisted for the session so they survive navigation). */
@@ -53,15 +55,6 @@ export function readTracking(): Record<string, string> {
     if (v) { out[k] = v; sessionStorage.setItem(`trk_${k}`, v); }
   }
   return out;
-}
-
-// PENDENTE: destino do lead (CRM / canal da agência) a ser informado pela Credify.
-export const LEAD_ENDPOINT = "";
-
-export async function submitLead(data: Record<string, string>) {
-  if (!LEAD_ENDPOINT) throw new Error("Destino do formulário ainda não configurado.");
-  const res = await fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-  if (!res.ok) throw new Error(`Falha no envio (${res.status})`);
 }
 
 export function trackLead(segment: string) {

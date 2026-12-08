@@ -2,10 +2,11 @@ import { useEffect, useState, type FormEvent, type ChangeEvent } from "react";
 import { ArrowRight, Loader2, Linkedin, Instagram, Facebook, Youtube } from "lucide-react";
 import { Eyebrow, Approved } from "./Primitives";
 import logo from "@/assets/credify-logo.png.asset.json";
-import { maskPhone, maskCnpj, isValidPhone, isValidCnpj, isFreeEmail, readTracking, submitLead, trackLead } from "@/lib/lead";
+import { maskPhone, maskCnpj, isValidPhone, isValidCnpj, isFreeEmail, readTracking, trackLead, LEAD_SEGMENTS } from "@/lib/lead";
+
+import { submitLead } from "@/lib/submit-lead";
 
 export const PRIVACY_URL = "https://www.credify.com.br/legal/privacidade";
-const segments = ["Crédito estruturado", "Distribuição / atacado", "Fintech / IP", "Outro"];
 const socials = [
   { i: Linkedin, l: "LinkedIn", h: "https://br.linkedin.com/company/credify-brasil" },
   { i: Instagram, l: "Instagram", h: "https://www.instagram.com/credify.brasil/" },
@@ -48,12 +49,13 @@ export function Contact() {
     if (Object.values(errors).some(Boolean)) return;
     setStatus("sending");
     try {
-      await submitLead({ ...v, ...tracking, pagina: window.location.href });
-      trackLead(v.segmento);
-      setStatus("sent");
+      await submitLead({ data: { ...v, ...tracking, pagina: window.location.href } });
     } catch {
       setStatus("error");
+      return;
     }
+    setStatus("sent");
+    trackLead(v.segmento);
   };
 
   const field = (k: keyof Vals, l: string, t = "text", extra = {}) => (
@@ -93,7 +95,7 @@ export function Contact() {
               <div>
                 <select name="segmento" value={v.segmento} onChange={set("segmento")} onBlur={blur("segmento")} className={`w-full rounded-xl border bg-background px-4 py-4 text-sm outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 ${v.segmento ? "" : "text-muted-foreground"} ${show("segmento") ? "border-destructive" : "border-input"}`}>
                   <option value="" disabled>Segmento*</option>
-                  {segments.map((s) => <option key={s} value={s} className="text-foreground">{s}</option>)}
+                  {LEAD_SEGMENTS.map((s) => <option key={s} value={s} className="text-foreground">{s}</option>)}
                 </select>
                 {show("segmento") && <p className="mt-1 text-xs text-destructive">{errors.segmento}</p>}
               </div>
